@@ -1,26 +1,35 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-teknik-dark: #0f172a;
+  --color-teknik-blue: #1e40af;
+  --color-teknik-accent: #f59e0b;
+  
+  --spacing-sidebar: 260px;
+  
+  --backdrop-blur-xs: 2px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  * {
+    /* Slaytta "Önerilen" olarak geçen kutu modeli ayarı  */
+    box-sizing: border-box; 
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  body {
+    /* 'ın istediği modern ve sade yapı [cite: 173] */
+    @apply bg-teknik-dark text-slate-100 antialiased;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .glass-card {
+    /* Slayttaki opacity ve görsel hiyerarşi prensibi [cite: 15, 23, 28] */
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-6;
+  }
+  
+  .btn-primary {
+    /* Slayttaki pseudo-class (hover/active) kullanımı [cite: 40, 41, 42] */
+    @apply bg-teknik-blue hover:bg-blue-700 active:scale-95 transition-all px-4 py-2 rounded-lg;
+  }
 }
